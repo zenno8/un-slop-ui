@@ -26,7 +26,8 @@ export const RULES = [
     level: 'error',
     ext: STYLES,
     msg: '`none` inside a list of shadows drops the whole declaration: use 0 0 0 0 transparent',
-    re: /box-shadow:[^;{}]*(?:,\s*none\b|\bnone\s*,)/g,
+    // Skips whole parentheses, up to three deep: var(--ring, none) is a valid fallback, not a list with none.
+    re: /box-shadow:(?:[^;{}()]|\((?:[^;{}()]|\((?:[^;{}()]|\([^;{}()]*\))*\))*\))*(?:,\s*none\b|\bnone\s*,)/g,
     bad: 'box-shadow: inset 0 0 0 1px red, none;',
     ok: 'box-shadow: inset 0 0 0 1px red, 0 0 0 0 transparent;',
   },

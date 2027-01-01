@@ -27,6 +27,20 @@ test('ignores comments and keeps the line numbers after them', () => {
   assert.deepEqual(found.map((finding) => finding.line), [3]);
 });
 
+test('none inside parentheses is a fallback, not part of the list of shadows', () => {
+  const found = (value) => ids(`a { box-shadow: ${value}; }`, 'a.css').includes('shadow-none-in-list');
+  for (const value of ['var(--ring, none)', '0 0 1px red, var(--ring, none)', 'var(--a, var(--b, none)), 0 0 1px red', 'none'])
+    assert.ok(!found(value), value);
+  for (const value of [
+    'var(--ring, none), none',
+    'none, var(--ring, none)',
+    '0 0 4px rgb(0 0 0 / 10%), none',
+    '0 0 4px rgb(0 0 0 / calc(var(--alpha) * 1%)), none',
+    'inset 0 0 1px red,\n    none',
+  ])
+    assert.ok(found(value), value);
+});
+
 test('a comment on the same line or the line above silences one rule only', () => {
   const line = '<Button disabled={!ready} class="outline-none">Save</Button>';
   assert.deepEqual(ids(`<!-- un-slop-ignore disabled-cta -->\n${line}`), ['focus-removed']);
