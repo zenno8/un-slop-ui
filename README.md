@@ -14,7 +14,7 @@ that explains nothing, a skeleton that flashes on every filter, another branch's
 ## Install
 
 ```bash
-npx skills add bluehat8/un-slop-ui
+npx skills add zenno8/un-slop-ui
 ```
 
 Or copy both folders from `skills/` into your agent's skills folder, such as `~/.claude/skills/`. Keep them side by
